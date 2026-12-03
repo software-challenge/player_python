@@ -59,6 +59,10 @@ impl GameState {
         }
     }
 
+    fn __eq__(&self, other: &GameState) -> bool {self == other}
+    fn __ne__(&self, other: &GameState) -> bool {self != other}
+    fn deepcopy(&self) -> GameState {self.clone()}
+
     fn round_from_turn(&self, turn: usize) -> usize {
         1 + turn / Constants::COLORS
     }
