@@ -41,12 +41,6 @@ impl Coordinate {
         }
     }
 
-    pub fn add_vector_mut(&mut self, vector: &Vector) {
-
-        self.x += vector.delta_x;
-        self.y += vector.delta_y;
-    }
-
     pub fn get_difference(&self, other: &Coordinate) -> Vector {
         Vector {
             delta_x: other.x - self.x,

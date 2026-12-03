@@ -37,22 +37,12 @@ impl Vector {
             delta_y: self.delta_y + other.delta_y
         }
     }
-    
-    pub fn add_vector_mut(&mut self, other: &Vector) {
-        self.delta_x += other.delta_x;
-        self.delta_y += other.delta_y;
-    }
 
     pub fn scale(&self, scalar: isize) -> Vector {
         Vector {
             delta_x: self.delta_x * scalar,
             delta_y: self.delta_y * scalar
         }
-    }
-
-    pub fn scale_mut(&mut self, scalar: isize) {
-        self.delta_x *= scalar;
-        self.delta_y *= scalar;
     }
 
     pub fn get_length(&self) -> Option<f32> {
