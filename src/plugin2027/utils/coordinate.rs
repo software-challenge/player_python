@@ -1,4 +1,5 @@
 use pyo3::*;
+use std::hash::{DefaultHasher, Hash, Hasher};
 
 use crate::plugin2027::{
     utils::vector::Vector, utils::direction::Direction
@@ -7,9 +8,9 @@ use crate::plugin2027::{
 #[pyclass(from_py_object)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Coordinate {
-    #[pyo3(get, set)]
+    #[pyo3(get)]
     pub x: isize,
-    #[pyo3(get, set)]
+    #[pyo3(get)]
     pub y: isize,
 }
 
@@ -26,6 +27,11 @@ impl Coordinate {
     fn __repr__(&self) -> String {format!("{:?}", self)}
     fn __eq__(&self, other: &Coordinate) -> bool {self == other}
     fn __ne__(&self, other: &Coordinate) -> bool {self != other}
+    fn __hash__(&self) -> u64 {
+        let mut hasher = DefaultHasher::new();
+        self.hash(&mut hasher);
+        hasher.finish()
+    }
     fn deepcopy(&self) -> Coordinate {*self}
 
     pub fn add_vector(&self, vector: &Vector) -> Coordinate {
@@ -33,12 +39,6 @@ impl Coordinate {
             x: self.x + vector.delta_x,
             y: self.y + vector.delta_y
         }
-    }
-
-    pub fn add_vector_mut(&mut self, vector: &Vector) {
-
-        self.x += vector.delta_x;
-        self.y += vector.delta_y;
     }
 
     pub fn get_difference(&self, other: &Coordinate) -> Vector {

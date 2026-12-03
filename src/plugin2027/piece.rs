@@ -9,15 +9,15 @@ use crate::plugin2027::{
 #[pyclass(from_py_object)]
 #[derive(Debug, Clone)]
 pub struct Piece {
-    #[pyo3(get, set)]
+    #[pyo3(get)]
     pub color: Color,
-    #[pyo3(get, set)]
+    #[pyo3(get)]
     pub kind: PieceShape,
-    #[pyo3(get, set)]
+    #[pyo3(get)]
     pub rotation: Rotation,
-    #[pyo3(get, set)]
+    #[pyo3(get)]
     pub is_flipped: bool,
-    #[pyo3(get, set)]
+    #[pyo3(get)]
     pub position: Coordinate,
 }
 

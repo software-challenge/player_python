@@ -2,19 +2,21 @@ from enum import Enum
 
 class Vector:
     """
-    Ein 2 dimensionaler Vektor.
+    Ein 2 dimensionaler Vektor. (unveränderbar)
 
     Attributes:
         delta_x (int): Die Entfernung in x-Richtung.
         delta_y (int): Die Entfernung in y-Richtung.
     """
-
-    delta_x: int
-    delta_y: int
+    @property
+    def delta_x(self) -> int: ...
+    @property
+    def delta_y(self) -> int: ...
 
     def __init__(self, delta_x: int, delta_y: int) -> None: ...
     def __eq__(self, other: object) -> bool: ...
     def __ne__(self, other: object) -> bool: ...
+    def __hash__(self) -> int: ...
 
     def deepcopy(self) -> Vector:
         """Kopiert das Objekt."""
@@ -22,14 +24,8 @@ class Vector:
     def add_vector(self, other: Vector) -> Vector:
         """Addiert einen anderen Vector (nicht mutierend)."""
 
-    def add_vector_mut(self, other: Vector) -> None:
-        """Addiert einen anderen Vector (mutierend)."""
-
     def scale(self, scalar: int) -> Vector:
         """Skaliert diesen Vektor (nicht mutierend)."""
-
-    def scale_mut(self, scalar: int) -> None:
-        """Skaliert diesen Vektor (mutierend)."""
 
     def get_length(self) -> float | None:
         """Berechnet die Länge dieses Vektors."""
@@ -37,28 +33,28 @@ class Vector:
 
 class Coordinate:
     """
-    Eine 2 dimensionale Koordinate auf einem Spielfeld.
+    Eine 2 dimensionale Koordinate auf einem Spielfeld. (unveränderbar)
 
     Attributes:
         x (int): Der x-Wert.
         y (int): Der y-Wert.
     """
 
-    x: int
-    y: int
+    @property
+    def x(self) -> int: ... 
+    @property
+    def y(self) -> int: ...
 
     def __init__(self, x: int, y: int) -> None: ...
     def __eq__(self, other: object) -> bool: ...
     def __ne__(self, other: object) -> bool: ...
+    def __hash__(self) -> int: ...
 
     def deepcopy(self) -> Coordinate:
         """Kopiert das Objekt."""
 
     def add_vector(self, vector: Vector) -> Coordinate:
         """Addiert einen Vector auf diese Koordinate (nicht mutierend)."""
-
-    def add_vector_mut(self, vector: Vector) -> None:
-        """Addiert einen Vector auf diese Koordinate (mutierend)."""
 
     def get_difference(self, other: Coordinate) -> Vector:
         """Berechnet die Differenz zwischen zwei Koordinaten als Vektor."""
