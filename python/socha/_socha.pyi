@@ -398,6 +398,10 @@ class GameState:
         last_move_mono: dict[Color, bool] | None = None,
     ) -> None: ...
     def __eq__(self, other: object) -> bool: ...
+    def __ne__(self, other: object) -> bool: ...
+
+    def deepcopy(self) -> GameState:
+        """Erstellt eine unabhängige Kopie des Spielstandes."""
 
     def round(self) -> int:
         """Die aktuelle Rundenzahl."""
