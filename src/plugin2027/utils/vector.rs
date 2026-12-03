@@ -1,11 +1,12 @@
 use pyo3::*;
+use std::hash::{DefaultHasher, Hash, Hasher};
 
 #[pyclass(from_py_object)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Vector {
-    #[pyo3(get, set)]
+    #[pyo3(get)]
     pub delta_x: isize,
-    #[pyo3(get, set)]
+    #[pyo3(get)]
     pub delta_y: isize,
 }
 
@@ -22,6 +23,12 @@ impl Vector {
     fn __repr__(&self) -> String {format!("{:?}", self)}
     fn __eq__(&self, other: &Vector) -> bool {self == other}
     fn __ne__(&self, other: &Vector) -> bool {self != other}
+    fn __hash__(&self) -> u64 {
+        let mut hasher = DefaultHasher::new();
+        self.hash(&mut hasher);
+        hasher.finish()
+    }
+
     fn deepcopy(&self) -> Vector {*self}
 
     pub fn add_vector(&self, other: &Vector) -> Vector {
