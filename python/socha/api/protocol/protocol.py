@@ -160,13 +160,7 @@ class ColorList:
 
 @dataclass
 class LastMoveMonoEntry:
-    """
-    Ein Eintrag der lastMoveMono-HashMap, wie von XStreams
-    Standard-Map-Serialisierung erzeugt (kein eigener Converter registriert).
-
-    UNBESTÄTIGT: Struktur beruht auf XStream-Standardverhalten,
-    da lastMoveMono in allen Aufzeichnungen bisher leer war.
-    """
+    """Ein Eintrag der lastMoveMono-Map."""
 
     class Meta:
         name = 'entry'
@@ -174,7 +168,7 @@ class LastMoveMonoEntry:
     color: Optional[str] = field(
         default=None,
         metadata={
-            'name': 'sc.plugin2027.Color',
+            'name': 'color',
             'type': 'Element',
         },
     )
