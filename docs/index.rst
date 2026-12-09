@@ -56,14 +56,6 @@ installiert werden.
    -  Debian: ``$ sudo apt install python3.10``
    -  Arch: ``$ sudo pacman -S python``
 
-..
-
-   In seltenen Fällen kann es zu einer `fehlerhaften oder fehlenden
-   Installation von
-   ``setuptools`` <https://github.com/maxblan/socha-python-client/issues/40>`__
-   kommen. In diesem Fall kann ``setuptools`` mit
-   ``pip install -I setuptools`` erneut installiert werden.
-
 Global
 ~~~~~~
 
@@ -215,7 +207,7 @@ Startargumente übergeben werden.
 | **-a, --architecture** | Die Architektur des Pakets.                |
 +------------------------+--------------------------------------------+
 | **--python-version**   | Die Python-Version für den Build. Der      |
-|                        | Standardwert ist '3.10'.                   |
+|                        | Standardwert ist '3.15'.                   |
 +------------------------+--------------------------------------------+
 
 Vorbereitung des Spielers für den Wettbewerb
@@ -224,7 +216,7 @@ Vorbereitung des Spielers für den Wettbewerb
    Das Wettbewerbssystem läuft auf einem Linux-System mit einer
    ``x86_64``-Architektur. Um den Client auf dem Wettbewerbssystem zu
    verwenden, muss das Socha-Paket für die Plattform
-   ``manylinux2014_x86_64`` und die Python-Version ``310`` oder ``312``
+   ``manylinux2014_x86_64`` und die Python-Version ``315``
    heruntergeladen werden.
 
 Um sicherzustellen, dass der Player im Wettbewerbssystem verwendbar ist,
@@ -236,8 +228,7 @@ ausgeführt wird.
 
    | Eine Datei ``requirements.txt``, die alle Abhängigkeiten auflistet,
      wird dafür benötigt. Jeder Bot braucht natürlich das Paket
-     ``socha``. Außerdem sollte ``setuptools`` in der Version ``58.1.0``
-     für Python 3.10 bzw. ``75.8.0`` für Python 3.12 hinzugefügt werden.
+     ``socha``.
    | Alle Abhängigkeiten kommen mit der Syntax ``<paket>==<version>`` in
      jeweils eine Zeile.
 
@@ -257,12 +248,9 @@ zum Herunterladen der Abhängigkeiten:
    werden.
 3. Mit ``cd my_player`` in das Verzeichnis wechseln.
 4. Den Befehl
-   ``pip download socha --only-binary=:all: --platform manylinux2014_x86_64 --python-version 310 -d dependencies``
+   ``pip download socha --only-binary=:all: --platform manylinux2014_x86_64 --python-version 315 -d dependencies``
    im Verzeichnis ausführen, um die benötigten Abhängigkeiten in den
    Ordner ``dependencies`` herunterzuladen.
-
-   -  Ändere hier ``310`` zu ``312`` wenn du mit der Python-Version 3.12
-      arbeitest.
 
 5. Alle Abhängigkeiten hinzufügen, die der Client verwendet.
 6. Ein letztes Verzeichnis mit ``mkdir .pip_cache`` erstellen.
@@ -296,7 +284,7 @@ dass die Zeilenenden nur ``LS`` ohne ``CR`` sind.
    export PYTHONPATH=./my_player/packages:$PYTHONPATH
 
    # Installieren Sie das Paket socha
-   pip install --no-index --find-links=./my_player/dependencies/ ./my_player/dependencies/socha-1.0.1-py3-none-any.whl ./my_player/dependencies/xsdata-22.7-py3-none-any.whl --target=./my_player/packages/ --cache-dir=./my_player/.pip_cache
+   pip install --no-index --find-links=./my_player/dependencies/ ./my_player/dependencies/socha-1.0.1-py3-none-any.whl ./my_player/dependencies/xsdata-26.10-py3-none-any.whl --target=./my_player/packages/ --cache-dir=./my_player/.pip_cache
 
    # Das Skript logic.py mit Startargumenten ausführen
    python3 ./my_player/logic.py "$@"

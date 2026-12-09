@@ -8,8 +8,7 @@ import json
 import logging
 import sys
 import urllib.request
-
-import pkg_resources
+from importlib import metadata as importlib_metadata
 
 from socha.api.networking.game_client import GameClient, IClientHandler
 from socha.utils.package_builder import SochaPackageBuilder
@@ -41,7 +40,7 @@ class Starter:
         directory: str | None = None,
         architecture: str | None = None,
         log_level: int = logging.INFO,
-        python_version: str = '3.10',
+        python_version: str = '3.15',
     ):
         """
         All these arguments can be overwritten, when parsed via start arguments,
@@ -122,7 +121,7 @@ class Starter:
             level: int = log_level
 
         if self.write_log:
-            now = datetime.datetime.now(tz=datetime.timezone.utc).strftime("%Y%m%d%H%M%S")
+            now = datetime.datetime.now(tz=datetime.UTC).strftime("%Y%m%d%H%M%S")
             logging.basicConfig(
                 filename=f"log{now}",
                 level=level,
@@ -145,7 +144,7 @@ class Starter:
     def check_socha_version():
         package_name = "socha"
         try:
-            installed_version = pkg_resources.get_distribution(package_name).version
+            installed_version = importlib_metadata.version(package_name)
             # trunk-ignore(bandit/B310)
             response = urllib.request.urlopen(
                 f"https://pypi.org/pypi/{package_name}/json"
@@ -161,7 +160,7 @@ class Starter:
                 logger.info(
                     f"You're running the latest version of {package_name} ({latest_version})"
                 )
-        except pkg_resources.DistributionNotFound:
+        except importlib_metadata.PackageNotFoundError:
             logger.error(f"{package_name} is not installed.")
         except urllib.error.URLError as e:
             logger.warning(
@@ -250,7 +249,7 @@ class Starter:
 
         parser.add_argument(
             "--python-version",
-            help="Specifies the build python version (e.g.: 3.10 - this is standard).",
+            help="Specifies the build python version (e.g.: 3.15 - this is standard).",
         )
 
         return parser.parse_args()
