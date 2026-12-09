@@ -199,7 +199,7 @@ export XDG_CACHE_HOME=./my_player/.pip_cache
 export PYTHONPATH=./my_player/packages:$PYTHONPATH
 
 # Installieren Sie das Paket socha
-pip install --no-index --find-links=./my_player/dependencies/ ./my_player/dependencies/socha-1.0.1-py3-none-any.whl ./my_player/dependencies/xsdata-22.7-py3-none-any.whl --target=./my_player/packages/ --cache-dir=./my_player/.pip_cache
+pip install --no-index --find-links=./my_player/dependencies/ ./my_player/dependencies/socha-1.0.1-py3-none-any.whl ./my_player/dependencies/xsdata-26.10-py3-none-any.whl --target=./my_player/packages/ --cache-dir=./my_player/.pip_cache
 
 # Das Skript logic.py mit Startargumenten ausführen
 python3 ./my_player/logic.py "$@"
