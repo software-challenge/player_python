@@ -38,14 +38,7 @@ Es gibt zwei Methoden, um den `socha`-Client zu installieren. Die erste Methode 
 > - Debian: `$ sudo apt install python3.11`
 > - Arch: `$ sudo pacman -S python`
 
-> Wenn beim Starten `No module named 'pkg_resources'` kommt, fehlt wahrscheinlich `setuptools`. Das braucht man nicht nur für die Abgabe, sondern schon zum Starten vom Player.
->
-> Je nach Python-Version kann man es so installieren:
->
-> - Python 3.10: `python -m pip install setuptools==58.1.0`
-> - Python 3.12: `python -m pip install setuptools==75.8.0`
->
-> Wenn du eine venv benutzt, aktiviere sie vorher. Mit `python -c "import pkg_resources"` kannst du testen, ob es klappt. Wenn der Fehler trotzdem kommt, schau mal, ob du den Player mit derselben Python-Umgebung startest.
+> Wenn du eine venv benutzt, aktiviere sie vorher und starte den Player mit derselben Python-Umgebung, in der `socha` installiert ist.
 
 ### Global
 
@@ -99,7 +92,7 @@ Die _venv_ sollte nun geöffnet sein und Pakete können installiert sowie Skript
 (venv) $ python -m pip install socha
 ```
 
-Falls beim Start `pkg_resources` fehlt, installiere `setuptools` wie oben beschrieben in dieser virtuellen Umgebung.
+Falls beim Start ein Modul fehlt, installiere es in derselben virtuellen Umgebung, mit der du den Player startest.
 
 Damit sollten die Abhängigkeiten erfüllt sein und das Paket ist sofort einsatzbereit.
 
@@ -153,11 +146,11 @@ Falls die Logik von der Konsole aus ausgeführt werden soll, können Startargume
 | **-b, --build**        | Baut dieses Skript zu einem Paket mit all seinen Abhängigkeiten.                                 |
 | **-d, --directory**    | Das Verzeichnis, in dem das Paket erstellt werden soll.                                          |
 | **-a, --architecture** | Die Architektur des Pakets.                                                                      |
-| **--python-version**   | Die Python-Version für den Build. Der Standardwert ist '3.10'.                                   |
+| **--python-version**   | Die Python-Version für den Build. Der Standardwert ist '3.15'.                                   |
 
 ## Vorbereitung des Spielers für den Wettbewerb
 
-> Das Wettbewerbssystem läuft auf einem Linux-System mit einer `x86_64`-Architektur. Um den Client auf dem Wettbewerbssystem zu verwenden, muss das Socha-Paket für die Plattform `manylinux2014_x86_64` und die Python-Version `310` oder `312` heruntergeladen werden.
+> Das Wettbewerbssystem läuft auf einem Linux-System mit einer `x86_64`-Architektur. Um den Client auf dem Wettbewerbssystem zu verwenden, muss das Socha-Paket für die Plattform `manylinux2014_x86_64` und die Python-Version `315` heruntergeladen werden.
 
 Um sicherzustellen, dass der Player im Wettbewerbssystem verwendbar ist, müssen alle Abhängigkeiten heruntergeladen werden, da das System auf einem Docker-Container ohne Internetzugang und sudo-Berechtigung ausgeführt wird.
 
@@ -165,7 +158,7 @@ Um sicherzustellen, dass der Player im Wettbewerbssystem verwendbar ist, müssen
 > 
 > Eine Datei `requirements.txt`, die alle Abhängigkeiten auflistet, wird dafür benötigt. 
 > Jeder Bot braucht natürlich das Paket `socha`. 
-> Außerdem sollte `setuptools` in der Version `58.1.0` für Python 3.10 bzw. `75.8.0` für Python 3.12 hinzugefügt werden. \
+> Außerdem sollte `setuptools` (aktuelle Version) für Python 3.15 hinzugefügt werden. \
 > Alle Abhängigkeiten kommen mit der Syntax `<paket>==<version>` in jeweils eine Zeile.
 > 
 > Zum Starten folgenden Befehl im Terminal ausführen:
@@ -179,8 +172,7 @@ Falls eine manuelle Vorgehensweise bevorzugt wird, folgen diese Schritte zum Her
 1. Terminal oder Konsole an dem Ort öffnen, an dem das Verzeichnis erstellt werden soll, das hochgeladen wird.
 2. `mkdir my_player` eingeben, um ein neues Verzeichnis namens `my_player` zu erstellen. Der Verzeichnisname kann beliebig gewählt werden.
 3. Mit `cd my_player` in das Verzeichnis wechseln.
-4. Den Befehl `pip download socha --only-binary=:all: --platform manylinux2014_x86_64 --python-version 310 -d dependencies` im Verzeichnis ausführen, um die benötigten Abhängigkeiten in den Ordner `dependencies` herunterzuladen.
-     - Ändere hier `310` zu `312` wenn du mit der Python-Version 3.12 arbeitest.
+4. Den Befehl `pip download socha --only-binary=:all: --platform manylinux2014_x86_64 --python-version 315 -d dependencies` im Verzeichnis ausführen, um die benötigten Abhängigkeiten in den Ordner `dependencies` herunterzuladen.
 5. Alle Abhängigkeiten hinzufügen, die der Client verwendet.
 6. Ein letztes Verzeichnis mit `mkdir .pip_cache` erstellen.
 
@@ -236,7 +228,7 @@ Dieses Paket wurde größtenteils in Rust geschrieben, was einen deutlichen Leis
 Für eine lokale Entwicklung müssen folgende Dinge installiert werden:
 
 - [Rust Compiler mit Cargo](https://www.rust-lang.org/tools/install),
-- [Python 3.10 oder höher](https://www.python.org/downloads/),
+- [Python 3.11 oder höher](https://www.python.org/downloads/),
 - und [Maturin](https://github.com/PyO3/maturin) in einer virtuellen Umgebung in diesem Repository.
 
 Nach erfolgreicher Installation muss der Befehl `maturin develop` in einer virtuellen Umgebung ausgeführt werden. Dann kann eine in Python geschriebene Logik verwendet und Änderungen im Rust-Code vorgenommen werden. Nach jeder Änderung muss `maturin develop` erneut ausgeführt werden, damit die Änderungen für den Python-Code sichtbar werden.
