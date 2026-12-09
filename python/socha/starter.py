@@ -40,7 +40,7 @@ class Starter:
         directory: str | None = None,
         architecture: str | None = None,
         log_level: int = logging.INFO,
-        python_version: str = '3.10',
+        python_version: str = '3.15',
     ):
         """
         All these arguments can be overwritten, when parsed via start arguments,
@@ -121,7 +121,7 @@ class Starter:
             level: int = log_level
 
         if self.write_log:
-            now = datetime.datetime.now(tz=datetime.timezone.utc).strftime("%Y%m%d%H%M%S")
+            now = datetime.datetime.now(tz=datetime.UTC).strftime("%Y%m%d%H%M%S")
             logging.basicConfig(
                 filename=f"log{now}",
                 level=level,
@@ -249,7 +249,7 @@ class Starter:
 
         parser.add_argument(
             "--python-version",
-            help="Specifies the build python version (e.g.: 3.10 - this is standard).",
+            help="Specifies the build python version (e.g.: 3.15 - this is standard).",
         )
 
         return parser.parse_args()
