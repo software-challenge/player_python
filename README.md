@@ -30,12 +30,12 @@ Dieses Repository enthält das Python-Paket für die [Software-Challenge Germany
 
 Es gibt zwei Methoden, um den `socha`-Client zu installieren. Die erste Methode ist die schnellste, um sofort loslegen zu können. Diese Methode eignet sich jedoch nicht, um den Player im Wettbewerbssystem zu betreiben, da es keine Internetverbindung gibt, über die Pakete heruntergeladen werden können. Daher wird die Installation in einer virtuellen Umgebung empfohlen, bei der die Pakete in einem Ordner installiert werden.
 
-> Bitte sicherstellen, dass mindestens **Python 3.10** installiert ist. Dies kann mit `$ python -V` oder `$ python3 -V` überprüft werden.
+> Bitte sicherstellen, dass mindestens **Python 3.11** installiert ist (empfohlen: 3.15). Dies kann mit `$ python -V` oder `$ python3 -V` überprüft werden.
 >
 > Falls Python nicht vorhanden ist, kann es mit folgenden Befehlen installiert werden:
 >
-> - Windows: `> winget install -e --id Python.Python.3.10`
-> - Debian: `$ sudo apt install python3.10`
+> - Windows: `> winget install -e --id Python.Python.3.11`
+> - Debian: `$ sudo apt install python3.11`
 > - Arch: `$ sudo pacman -S python`
 
 > Wenn beim Starten `No module named 'pkg_resources'` kommt, fehlt wahrscheinlich `setuptools`. Das braucht man nicht nur für die Abgabe, sondern schon zum Starten vom Player.
